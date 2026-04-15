@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import styles from "./Home.module.css";
-import {Link} from "react-router";
+import { Link } from "react-router";
+import type { PostType } from "./Detail.tsx";
 
 function Home() {
     // 초기값이 이미 true로 들어가기때문에 타입 스크리브 엔진이 자동으로 loading에 대해 boolean으로 고정시킴
@@ -12,13 +13,11 @@ function Home() {
     // never[] => 배열은 배열인데 안에 결코 요소가 들어갈 수없는 상태
 
     // 앞으로 어떤 요소가 들어가는 배열인지를 지정해줘야함.
-    const [posts, setPosts] = useState<
-        { userId: string; id: number; title: string; body: string }[]
-    >([]);
+    const [posts, setPosts] = useState<PostType[]>([]);
     useEffect(() => {
         fetch("https://jsonplaceholder.typicode.com/posts")
             .then(res => res.json())
-            .then((json: { userId: string; id: number; title: string; body: string }[]) => {
+            .then((json: PostType[]) => {
                 setPosts(json);
                 setLoading(false);
             })
@@ -47,7 +46,9 @@ function Home() {
                         <tr key={index} className={styles.tableRow}>
                             <td className={styles.idCell}>{value.id}</td>
                             <td className={styles.titleCell}>
-                                <Link to={`/${value.id}`} className={styles.link}>{value.title}</Link>
+                                <Link to={`/${value.id}`} className={styles.link}>
+                                    {value.title}
+                                </Link>
                             </td>
                             <td style={{ textAlign: "center", color: "#666" }}>{value.userId}</td>
                         </tr>
